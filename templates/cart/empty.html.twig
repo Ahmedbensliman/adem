@@ -1,0 +1,222 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Panier Vide - Saveur & Délice{% endblock %}
+
+{% block stylesheets %}
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f8f9fa;
+            color: #1f2937;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .empty-cart-container {
+            text-align: center;
+            background: white;
+            border-radius: 20px;
+            padding: 60px 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+            width: 90%;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .empty-icon {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+        }
+
+        .empty-icon i {
+            font-size: 48px;
+            color: #d97706;
+        }
+
+        .empty-cart-container h1 {
+            font-size: 32px;
+            font-weight: 800;
+            color: #1a1a1a;
+            margin-bottom: 15px;
+        }
+
+        .empty-cart-container p {
+            font-size: 16px;
+            color: #6b7280;
+            line-height: 1.6;
+            margin-bottom: 40px;
+        }
+
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 16px 32px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: #d97706;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #b45309;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(217, 119, 6, 0.4);
+        }
+
+        .btn-secondary {
+            background: #f3f4f6;
+            color: #4b5563;
+        }
+
+        .btn-secondary:hover {
+            background: #e5e7eb;
+            color: #1f2937;
+        }
+
+        .suggestions {
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid #f3f4f6;
+        }
+
+        .suggestions h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 20px;
+        }
+
+        .suggestion-items {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .suggestion-item {
+            text-align: center;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            transition: all 0.2s;
+        }
+
+        .suggestion-item:hover {
+            background: #e5e7eb;
+            transform: translateY(-2px);
+        }
+
+        .suggestion-item i {
+            font-size: 24px;
+            color: #d97706;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .suggestion-item span {
+            font-size: 12px;
+            color: #4b5563;
+            font-weight: 500;
+        }
+
+        @media (max-width: 640px) {
+            .empty-cart-container {
+                padding: 40px 20px;
+            }
+
+            .empty-cart-container h1 {
+                font-size: 26px;
+            }
+
+            .suggestion-items {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+    <div class="empty-cart-container">
+        <div class="empty-icon">
+            <i class="fas fa-shopping-cart"></i>
+        </div>
+        
+        <h1>Votre panier est vide</h1>
+        <p>
+            Découvrez nos plats délicieux et ajoutez-les à votre panier pour profiter d'une expérience culinaire exceptionnelle.
+        </p>
+
+        <div class="action-buttons">
+            <a href="{{ path('app_menu') }}" class="btn btn-primary">
+                <i class="fas fa-utensils"></i>
+                Voir le menu
+            </a>
+            
+            {% if not app.user %}
+                <a href="{{ path('app_registration') }}" class="btn btn-secondary">
+                    <i class="fas fa-user-plus"></i>
+                    Créer un compte
+                </a>
+            {% endif %}
+        </div>
+
+        <div class="suggestions">
+            <h3>Populaires chez Saveur & Délice</h3>
+            <div class="suggestion-items">
+                <div class="suggestion-item">
+                    <i class="fas fa-pizza-slice"></i>
+                    <span>Pizzas</span>
+                </div>
+                <div class="suggestion-item">
+                    <i class="fas fa-hamburger"></i>
+                    <span>Burgers</span>
+                </div>
+                <div class="suggestion-item">
+                    <i class="fas fa-ice-cream"></i>
+                    <span>Desserts</span>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

@@ -40,7 +40,7 @@ class PaymentController extends AbstractController
             $entityManager->flush();
 
             $this->addFlash('success', 'Payment successful! Thank you for your order.');
-            return $this->redirectToRoute('app_order_confirmation', ['id' => $payment->getId()]);
+            return $this->redirectToRoute('app_payment_confirmation', ['id' => $payment->getId()]);
         }
 
         return $this->render('payment/checkout.html.twig', [

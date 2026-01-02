@@ -1,0 +1,391 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Menu - Saveur & Délice{% endblock %}
+
+{% block stylesheets %}
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f8f9fa;
+            color: #1f2937;
+        }
+
+        .menu-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .menu-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .menu-header h1 {
+            font-size: 48px;
+            font-weight: 800;
+            color: #1a1a1a;
+            margin-bottom: 15px;
+        }
+
+        .menu-header p {
+            font-size: 18px;
+            color: #6b7280;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .cart-indicator {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #d97706;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: 0 4px 20px rgba(217, 119, 6, 0.3);
+            transition: all 0.3s;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .cart-indicator:hover {
+            background: #b45309;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(217, 119, 6, 0.4);
+        }
+
+        .cart-count {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        .category-filters {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            border: 2px solid #e5e7eb;
+            background: white;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 500;
+            color: #4b5563;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            border-color: #d97706;
+            background: #d97706;
+            color: white;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .menu-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .menu-image {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .menu-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .menu-card:hover .menu-image img {
+            transform: scale(1.1);
+        }
+
+        .menu-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #d97706;
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .menu-badge.new {
+            background: #10b981;
+        }
+
+        .menu-badge.chef {
+            background: #8b5cf6;
+        }
+
+        .menu-info {
+            padding: 25px;
+        }
+
+        .menu-category {
+            font-size: 12px;
+            color: #d97706;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .menu-info h3 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #1a1a1a;
+        }
+
+        .menu-info p {
+            font-size: 14px;
+            color: #6b7280;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .menu-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price {
+            font-size: 24px;
+            font-weight: 800;
+            color: #d97706;
+        }
+
+        .btn-add-cart {
+            background: #d97706;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .btn-add-cart:hover {
+            background: #b45309;
+            transform: scale(1.05);
+        }
+
+        .checkout-section {
+            text-align: center;
+            margin-top: 40px;
+            padding: 40px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .btn-checkout {
+            background: #d97706;
+            color: white;
+            padding: 16px 40px;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-checkout:hover {
+            background: #b45309;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(217, 119, 6, 0.4);
+        }
+
+        .btn-checkout:disabled {
+            background: #9ca3af;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        @media (max-width: 768px) {
+            .menu-container {
+                padding: 20px 15px;
+            }
+
+            .menu-header h1 {
+                font-size: 32px;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .cart-indicator {
+                top: 10px;
+                right: 10px;
+                padding: 10px 15px;
+                font-size: 14px;
+            }
+
+            .category-filters {
+                gap: 10px;
+            }
+
+            .filter-btn {
+                padding: 8px 16px;
+                font-size: 14px;
+            }
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+    <a href="{{ path('app_cart') }}" class="cart-indicator">
+        <i class="fas fa-shopping-cart"></i>
+        Panier
+        {% if cartCount > 0 %}
+            <span class="cart-count">{{ cartCount }}</span>
+        {% endif %}
+    </a>
+
+    <div class="menu-container">
+        <div class="menu-header">
+            <h1>Notre Menu</h1>
+            <p>Découvrez nos plats préparés avec passion par nos chefs experts</p>
+        </div>
+
+        <div class="category-filters">
+            <button class="filter-btn active" data-category="all">Tout</button>
+            <button class="filter-btn" data-category="Salades">Salades</button>
+            <button class="filter-btn" data-category="Pizzas">Pizzas</button>
+            <button class="filter-btn" data-category="Plats principaux">Plats principaux</button>
+            <button class="filter-btn" data-category="Desserts">Desserts</button>
+        </div>
+
+        <div class="menu-grid">
+            {% for item in menuItems %}
+                <div class="menu-card" data-category="{{ item.category }}">
+                    <div class="menu-image">
+                        <img src="{{ item.image }}" alt="{{ item.name }}">
+                        {% if item.badge %}
+                            <span class="menu-badge {% if item.badge == 'Nouveau' %}new{% elseif item.badge == "Chef's Choice" %}chef{% endif %}">
+                                {{ item.badge }}
+                            </span>
+                        {% endif %}
+                    </div>
+                    <div class="menu-info">
+                        <div class="menu-category">{{ item.category }}</div>
+                        <h3>{{ item.name }}</h3>
+                        <p>{{ item.description }}</p>
+                        <div class="menu-footer">
+                            <span class="price">{{ item.price }} €</span>
+                            <a href="{{ path('app_cart_add', {'id': item.id}) }}" class="btn-add-cart">
+                                <i class="fas fa-plus"></i>
+                                Ajouter
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+        {% if cartCount > 0 %}
+            <div class="checkout-section">
+                <h2 style="margin-bottom: 20px; color: #1a1a1a;">Prêt à commander ?</h2>
+                <p style="color: #6b7280; margin-bottom: 30px;">Vous avez {{ cartCount }} article{{ cartCount > 1 ? 's' : '' }} dans votre panier</p>
+                <a href="{{ path('app_cart') }}" class="btn-checkout">
+                    <i class="fas fa-shopping-cart"></i>
+                    Voir mon panier
+                </a>
+            </div>
+        {% endif %}
+    </div>
+
+    <script>
+        // Category filtering
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Update active state
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Filter menu items
+                const category = this.dataset.category;
+                document.querySelectorAll('.menu-card').forEach(card => {
+                    if (category === 'all' || card.dataset.category === category) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Add to cart animation
+        document.querySelectorAll('.btn-add-cart').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Add loading state
+                const originalContent = this.innerHTML;
+                this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Ajout...';
+                this.style.pointerEvents = 'none';
+                
+                // Navigate to add to cart
+                setTimeout(() => {
+                    window.location.href = this.href;
+                }, 500);
+            });
+        });
+    </script>
+{% endblock %}

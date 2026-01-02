@@ -622,7 +622,7 @@ body {
                 Découvrez une expérience culinaire exceptionnelle avec nos plats gastronomiques préparés par nos chefs experts
             </p>
             <div class="hero-buttons">
-                <a href="login.html" class="btn btn-primary">
+                <a href="{{ path('app_menu') }}" class="btn btn-primary">
                     <i class="fas fa-sign-in-alt"></i> Commander Maintenant
                 </a>
                 <a href="#menu" class="btn btn-secondary">
@@ -755,7 +755,7 @@ body {
             </div>
 
             <div class="menu-cta">
-                <a href="login.html" class="btn btn-primary btn-large">
+                <a href="{{ path('app_menu') }}" class="btn btn-primary btn-large">
                     <i class="fas fa-arrow-right"></i> Voir le Menu Complet
                 </a>
             </div>
@@ -803,10 +803,10 @@ body {
                 <div class="footer-section">
                     <h4>Liens Rapides</h4>
                     <ul>
-                        <li><a href="#home">Accueil</a></li>
+                        <li><a href="{{ path('app_home') }}">Accueil</a></li>
                         <li><a href="#about">À Propos</a></li>
-                        <li><a href="#menu">Menu</a></li>
-                        <li><a href="login.html">Connexion</a></li>
+                        <li><a href="{{ path('app_menu') }}">Menu</a></li>
+                        <li><a href="{{ path('app_authentification') }}">Connexion</a></li>
                     </ul>
                 </div>
                 <div class="footer-section">
